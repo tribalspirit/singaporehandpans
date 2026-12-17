@@ -253,6 +253,35 @@ const description =
             </p>
           </div>
         </div>
+
+        <div class="team-member">
+          <div class="team-member__image">
+            <img
+              src="/images/sze.jpg"
+              alt="Sze resting his hands on a handpan at the studio"
+              class="team-member__img"
+              loading="lazy"
+              width="300"
+              height="300"
+            />
+          </div>
+          <div class="team-member__content">
+            <h3 class="team-member__name">Sze</h3>
+            <p class="team-member__role">Instructor</p>
+            <p class="team-member__bio">
+              Sze discovered the handpan in August 2026 and, drawing on his
+              piano background, progressed quickly to teaching from October
+              2026. He teaches beginners through to intermediate players, and is
+              open about still growing as a player himself — which makes his
+              lessons grounded, encouraging and practical.
+            </p>
+            <p class="team-member__bio">
+              Sze’s playing is structured but intuitive. In his classes,
+              students learn technique and rhythm while also trusting their ear,
+              exploring sound, and finding their own musical voice.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -421,10 +450,22 @@ const description =
     @media (min-width: 768px) {
       grid-template-columns: repeat(2, 1fr);
     }
+
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 
   .team-member {
     text-align: center;
+
+    // Two columns leave an odd last instructor alone in the left cell; span
+    // the row so the portrait centres under the pair instead.
+    @media (min-width: 768px) and (max-width: 1023px) {
+      &:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+    }
   }
 
   .team-member__image {
@@ -461,6 +502,10 @@ const description =
     line-height: var(--line-height-relaxed);
     max-width: 300px;
     margin: 0 auto;
+
+    & + & {
+      margin-top: var(--space-3);
+    }
   }
 
   // CTA Section
